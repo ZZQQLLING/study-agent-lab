@@ -1,0 +1,6 @@
+id,type,question,expected_answer,source
+F-01,fact,ReAct 循环是什么？,ReAct 循环是 Thought（思考）-> Action（行动，调工具）-> Observation（观察工具返回），重复这个循环，直到拿到足够信息，再给出最终答案。,agent.py _FAKE_NOTES["react"]
+F-02,fact,MCP 是什么？,MCP 是模型上下文协议：工具以统一方式把自己的名字、描述和参数告诉模型，模型按描述决定调哪个工具。,agent.py _FAKE_NOTES["mcp"]
+S-01,synthesis,ReAct 循环是什么？顺便算一下 12 * 8 + 5。,ReAct 循环是 Thought -> Action -> Observation，重复直到能回答；12 * 8 + 5 = 101。,agent.py _FAKE_NOTES["react"] + calculator 工具
+P-01,planning,什么是 Eval？如果我要给复习做一个复习计划，Eval 的做法应该是怎样的？,Eval 是用一套写好的测试题跑 Agent，记引用准确率、幻觉率、延迟和成本，而不是只看一次回答好不好；复习计划应先写好测试题，再跑 Agent、记分，而不是直接问答。,agent.py _FAKE_NOTES["eval"]
+P-02,planning,我想按考试日期做复习计划，Agent 现在能直接帮我算距离考试还有几天吗？如果不能，缺什么？,现在不能：Agent 只有 search_notes 和 calculator 两个工具，没有算日期的工具；缺一个 days_until 工具（第 2 天任务），用 datetime 算距离某天还有几天，只接受 YYYY-MM-DD。,每天推一点-第一周计划-2026-12-11.md 第 2 天 + agent.py TOOLS
